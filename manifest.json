@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "KTM Typing Helper",
+  "version": "2.0.0",
+  "description": "A floating WPM controller connected to a local macOS keyboard bridge.",
+  "permissions": [],
+  "host_permissions": ["http://127.0.0.1:8765/*"],
+  "content_scripts": [
+    {
+      "matches": [
+        "*://ieeektm.org/*",
+        "*://*.ieeektm.org/*",
+        "*://monkeytype.com/*",
+        "*://*.monkeytype.com/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["styles.css"],
+      "matches": [
+        "*://ieeektm.org/*",
+        "*://*.ieeektm.org/*",
+        "*://monkeytype.com/*",
+        "*://*.monkeytype.com/*"
+      ]
+    }
+  ]
+}
